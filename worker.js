@@ -817,9 +817,9 @@ async function clearState(env, userId, chatId) {
 function creatorKeyboard() {
   return {
     inline_keyboard: [
-      [{ text: "🔴 عضویت در کانال ما | Join Us", url: "https://t.me/Siko_TMT" }],
-      [{ text: "🔵 صفحه توییتر (X)", url: "https://x.com/Siko_Tmt" }],
-      [{ text: "🧑‍💻 ارتباط مستقیم با پشتیبانی | Contact", url: "https://t.me/SikoTMT" }],
+      [{ text: "🔴 عضویت در کانال ما | Join Us", url: "https://t.me/rahanesh" }],
+      [{ text: "🔵 کانال پیامرسان بله", url: "https://ble.ir/corebot" }],
+      [{ text: "🧑‍💻کانال ارتباطات", url: "https://t.me/manvpn" }],
       [{ text: "⬅️ بازگشت به خانه", callback_data: "nav_home" }]
     ]
   };
@@ -840,7 +840,7 @@ function buildDashboardKeyboard(user) {
       [{ text: "💰 قیمت لحظه‌ای" }, { text: "⭐ واچ‌لیست من" }],
       [{ text: "🔔 هشدار هوشمند" }, { text: "🎯 مأموریت‌ها" }, { text: "🎮 بازی و چالش" }],
       [{ text: "💼 پرتفوی مجازی" }, { text: "👤 پروفایل من" }, { text: "⚙️ تنظیمات" }],
-      [{ text: "🧑‍💻 سازنده" }]
+      [{ text: "♻️ درباره ما" }]
     ],
     resize_keyboard: true,
     is_persistent: true,
@@ -1187,9 +1187,9 @@ async function handleMessage(env, msg) {
     if (/^duel_[A-Za-z0-9]{6}$/.test(startPayload)) await acceptDuelByCode(env, userId, chatId, startPayload.slice(5).toUpperCase());
     return;
   }
-  if (text === "🧑‍💻 سازنده") {
+  if (text === "♻️ درباره ما") {
     await clearState(env, userId, chatId);
-    const content = bq("㊙️ سایکو | سورس :\n\n🔴 𝖩𝗈𝗂𝗇 𝖴𝗌┊➥ https://t.me/Siko_TMT\n🔵 𝕏 𝖯𝖺𝗀𝖾┊➥ https://x.com/Siko_Tmt\n🧑‍💻 𝖢𝗈𝗇𝗍𝖺𝖼𝗍┊➥ https://t.me/SikoTMT\n\n━━━━━━━━━✦ SIKO TMT ✦━━━━━━━━━");
+    const content = bq("㊙️بازی چالش :\n\n🔴 𝖩𝗈𝗂𝗇 𝖴𝗌┊➥ https://t.me/JoratDarBot\n🔵 vpn bot┊➥ https://t.me/manvpn\n🧑‍💻 𝖢𝗈𝗇𝗍𝖺𝖼𝗍┊➥ https://t.me/rahanesh\n\n━━━━━━━━━✦ ble.ir/corebot ✦━━━━━━━━━");
     await safeSendMessage(env, chatId, content, creatorKeyboard());
     return;
   }
@@ -3576,7 +3576,7 @@ const REPLY_STYLE_MAP = {
   "💼 پرتفوی مجازی": "primary",
   "👤 پروفایل من": "primary",
   "⚙️ تنظیمات": "primary",
-  "🧑‍💻 سازنده": "primary"
+  "♻️ درباره ما": "primary"
 };
 function styleForInline(btn) {
   if (btn.style) return btn.style;
@@ -3859,10 +3859,10 @@ function toastFor(data) {
   return undefined;
 }
 const WELCOME_TOUR = "🎉 <b>خوش آمدید!</b> چند نمونه برای شروع:\n\n• <code>BTC</code> یا <code>اتریوم</code> ← قیمت لحظه‌ای\n• <code>2 سولانا</code> ← ارزش دو واحد\n• <code>۵۰ میلیون تومان چند بیت کوین</code> ← تبدیل مبلغ به ارز\n• <code>100 دلار چند تومان</code> ← تبدیل ارز\n\nاز منوی پایین هم می‌توانید هشدار، پرتفوی و بازی‌ها را باز کنید. 🚀";
-const SOURCE_FOOTER = '<blockquote><b><a href="https://t.me/Siko_TMT">㊙️ سایکو | سورس</a></b></blockquote>';
+const SOURCE_FOOTER = '<blockquote><b><a href="https://t.me/rahanesh">㊙️ رهانش | شهر کد</a></b></blockquote>';
 function withFooter(text) {
   const t = String(text ?? "");
-  if (t.includes("t.me/Siko_TMT")) return t;
+  if (t.includes("t.me/rahanesh")) return t;
   const out = `${t}\n${SOURCE_FOOTER}`;
   return out.length > 4096 ? t : out;
 }
