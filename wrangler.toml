@@ -1,3 +1,9 @@
 name = "coinprice"
 main = "worker.js"
 compatibility_date = "2026-12-02"
+
+# ...
+[[d1_databases]]
+binding = "DB"
+database_id = "d860e9da-972e-4778-892e-2a75e24c161a"
+# ...
